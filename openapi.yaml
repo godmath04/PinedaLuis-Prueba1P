@@ -1,0 +1,74 @@
+openapi: 3.0.0
+info:
+  title: API de Pre-registros - SaludVital
+  description: API REST para consulta y gestion de pre-registros del Sistema de Admisiones
+  version: 1.0.0
+
+paths:
+  /api/v1/pre-registros:
+    get:
+      summary: Listar pre-registros del dia
+      responses:
+        "200":
+          description: Lista de pre-registros
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PreRegistro"
+    post:
+      summary: Crear un nuevo pre-registro
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreRegistro"
+      responses:
+        "201":
+          description: Pre-registro creado correctamente
+        "400":
+          description: Datos invalidos
+
+  /api/v1/pre-registros/{id}:
+    get:
+      summary: Consultar un pre-registro por ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Pre-registro encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PreRegistro"
+        "404":
+          description: Pre-registro no encontrado
+
+components:
+  schemas:
+    PreRegistro:
+      type: object
+      properties:
+        patient_id:
+          type: string
+          example: "1001"
+        full_name:
+          type: string
+          example: "Ana Perez"
+        appointment_date:
+          type: string
+          format: date
+          example: "2026-05-10"
+        insurance_code:
+          type: string
+          enum: [IESS, PRIVADO, NINGUNO]
+          example: "IESS"
+        status:
+          type: string
+          example: "REGISTRADO"
